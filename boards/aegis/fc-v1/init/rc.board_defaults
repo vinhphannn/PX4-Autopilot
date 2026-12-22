@@ -2,33 +2,61 @@
 #
 # board specific defaults
 #------------------------------------------------------------------------------
-param set-default BAT1_A_PER_V 40
-param set-default BAT1_N_CELLS 4
-param set-default BAT1_V_CHARGED 4.2
-param set-default BAT1_V_DIV 21.12
-param set-default BAT1_V_EMPTY 3.2
+# Apply board hardware defaults + official PX4 Generic Quadcopter (4001) &
+# rc.mc_defaults on first boot (blank FC or after parameter reset).
+if param compare BAT1_V_DIV -1
+then
+	# Board power sense & orientation
+	param set BAT1_A_PER_V 40
+	param set BAT1_N_CELLS 4
+	param set BAT1_V_CHARGED 4.2
+	param set BAT1_V_DIV 11.0
+	param set BAT1_V_EMPTY 3.2
+	param set SYS_HAS_MAG 1
+	param set SENS_BOARD_ROT 0
+	param set CBRK_SUPPLY_CHK 894281
 
-param set-default SYS_HAS_MAG 1
-# Board front follows the forward direction used during IMU bench checks.
-# Configure any rotated vehicle installation separately after assembly.
-# Chip-to-board rotations are defined in rc.board_sensors.
-param set-default SENS_BOARD_ROT 0
-param set-default PWM_MAIN_TIM0 -4
-param set-default RC_INPUT_PROTO -1
+	# DShot600 on all 3 timer groups + 4-in-1 ESC connector J10 (PE14, PE11, PB1, PD12)
+	param set PWM_MAIN_TIM0 -4
+	param set PWM_MAIN_TIM1 -4
+	param set PWM_MAIN_TIM2 -4
+	param set PWM_MAIN_FUNC1 101
+	param set PWM_MAIN_FUNC2 0
+	param set PWM_MAIN_FUNC3 103
+	param set PWM_MAIN_FUNC4 0
+	param set PWM_MAIN_FUNC5 102
+	param set PWM_MAIN_FUNC6 0
+	param set PWM_MAIN_FUNC7 104
+	param set PWM_MAIN_FUNC8 0
 
-param set-default MAV_2_CONFIG 104
-param set-default SER_TEL4_BAUD 115200
+	# Telemetry 4 port
+	param set MAV_2_CONFIG 104
+	param set SER_TEL4_BAUD 115200
 
-param set-default IMU_GYRO_CUTOFF 80
-param set-default SYS_AUTOSTART 4001
-param set-default MC_PITCHRATE_K 0.4
-param set-default MC_ROLLRATE_K 0.35
-param set-default MC_YAWRATE_K 1.2
-param set-default MC_YAWRATE_MAX 360
-param set-default MAV_TYPE 2
-param set-default CA_AIRFRAME 0
-param set-default CA_ROTOR_COUNT 4
-param set-default CBRK_SUPPLY_CHK 894281
+	# Official PX4 Generic Quadcopter (4001_quad_x) & rc.mc_defaults
+	param set SYS_AUTOSTART 4001
+	param set MAV_TYPE 2
+	param set CA_AIRFRAME 0
+	param set CA_ROTOR_COUNT 4
+	param set CA_ROTOR0_PX 1
+	param set CA_ROTOR0_PY 1
+	param set CA_ROTOR1_PX -1
+	param set CA_ROTOR1_PY -1
+	param set CA_ROTOR2_PX 1
+	param set CA_ROTOR2_PY -1
+	param set CA_ROTOR2_KM -0.05
+	param set CA_ROTOR3_PX -1
+	param set CA_ROTOR3_PY 1
+	param set CA_ROTOR3_KM -0.05
+	param set IMU_GYRO_RATEMAX 800
+	param set NAV_ACC_RAD 2
+	param set RTL_RETURN_ALT 30
+	param set RTL_DESCEND_ALT 10
+	param set GPS_UBX_DYNMODEL 6
+	param set EKF2_RNG_FOG 1.0
+
+	param save
+fi
 
 # A missing removable SD card leaves /fs/microsd as an empty mount point.
 # Avoid writing flight logs to that RAM-backed directory. This only changes

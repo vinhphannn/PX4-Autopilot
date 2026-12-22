@@ -102,7 +102,10 @@ BMP280_I2C::set_reg(uint8_t value, uint8_t addr)
 	uint8_t cmd[2] = { (uint8_t)(addr), value};
 	const int ret = transfer(cmd, sizeof(cmd), nullptr, 0);
 #if defined(CONFIG_SYSTEMCMDS_AEGIS_BUSDIAG)
-	PX4_INFO("I2C W addr=0x%02x reg=0x%02x value=0x%02x ret=%d", get_device_address(), addr, value, ret);
+	if (_trace_remaining > 0) {
+		--_trace_remaining;
+		PX4_INFO("I2C W addr=0x%02x reg=0x%02x value=0x%02x ret=%d", get_device_address(), addr, value, ret);
+	}
 #endif
 	return ret;
 }

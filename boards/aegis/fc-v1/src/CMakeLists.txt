@@ -48,6 +48,7 @@ else()
 		i2c.cpp
 		init.c
 		led.c
+		neopixel_board.cpp
 		sdio.c
 		spi.cpp
 		timer_config.cpp
@@ -58,6 +59,7 @@ else()
 	target_link_libraries(drivers_board
 		PRIVATE
 			arch_io_pins
+			platform_srgbled
 			arch_spi
 			arch_board_hw_info
 			drivers__led

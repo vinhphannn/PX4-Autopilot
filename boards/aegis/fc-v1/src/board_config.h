@@ -55,15 +55,12 @@
 
 
 
-/* LEDs are driven with push open drain to support Anode to 5V or 3.3V */
-
-#  define GPIO_nLED_RED         /* PE3   */  (GPIO_OUTPUT|GPIO_PUSHPULL|GPIO_SPEED_50MHz|GPIO_OUTPUT_SET|GPIO_PORTE|GPIO_PIN3)
-#  define GPIO_nLED_GREEN       /* PE2   */  (GPIO_OUTPUT|GPIO_PUSHPULL|GPIO_SPEED_50MHz|GPIO_OUTPUT_SET|GPIO_PORTE|GPIO_PIN2)
-#  define GPIO_nLED_BLUE        /* PE4   */  (GPIO_OUTPUT|GPIO_PUSHPULL|GPIO_SPEED_50MHz|GPIO_OUTPUT_SET|GPIO_PORTE|GPIO_PIN4)
-
-#  define BOARD_HAS_CONTROL_STATUS_LEDS      1
-#  define BOARD_OVERLOAD_LED     LED_RED
-#  define BOARD_ARMED_STATE_LED  LED_BLUE
+/* Onboard RGB Status LED: D4 (WS2812B-2020) on PD14 */
+#define BOARD_HAS_N_S_RGB_LED   1
+#define BOARD_MAX_LEDS          BOARD_HAS_N_S_RGB_LED
+#define BOARD_SRGBLED_PORT      STM32_GPIOD_ODR
+#define BOARD_SRGBLED_BIT       14
+#define GPIO_RGB_S              /* PD14 */ (GPIO_OUTPUT|GPIO_PUSHPULL|GPIO_SPEED_50MHz|GPIO_OUTPUT_CLEAR|GPIO_PORTD|GPIO_PIN14)
 
 
 /*
@@ -96,7 +93,7 @@
 /* Define Battery 1 Voltage Divider and A per V
  */
 
-// #define BOARD_BATTERY1_V_DIV         (11.0f)     /* measured with the provided PM board */
+#define BOARD_BATTERY1_V_DIV         (11.0f)     /* R8=100k / R9=10k on Power_Supply */
 // #define BOARD_BATTERY1_A_PER_V       (40.0f)
 // #define BOARD_BATTERY2_V_DIV         (11.0f)     /* measured with the provided PM board */
 
@@ -141,8 +138,6 @@
 #define RC_SERIAL_PORT          "/dev/ttyS5"
 #define BOARD_SUPPORTS_RC_SERIAL_PORT_OUTPUT
 
-#define GPIO_I2C2_DRDY1_SPL06      /* PD0  */  (GPIO_INPUT|GPIO_FLOAT|GPIO_EXTI|GPIO_PORTD|GPIO_PIN0)
-
 
 /* SD Card */
 #define SDIO_SLOTNO             0  /* Only one slot */
@@ -156,6 +151,7 @@
 
 #define PX4_GPIO_INIT_LIST { \
 		PX4_ADC_GPIO, \
+		GPIO_RGB_S, \
 		GPIO_TONE_ALARM_IDLE,             \
 	}
 
